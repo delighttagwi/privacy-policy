@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Privacy Policy — HBC Projects</title>
+  <style>
+    :root{--bg:#f7f9fb;--card:#ffffff;--muted:#6b7280;--accent:#0b66ff}
+    *{box-sizing:border-box}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#0f172a}
+    .wrap{max-width:900px;margin:36px auto;padding:24px}
+    header{display:flex;align-items:center;gap:16px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#0b66ff,#4f46e5);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:24px}
+    h1{margin:0;font-size:20px}
+    p.lead{color:var(--muted);margin:4px 0 18px}
+    .card{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 6px 18px rgba(12,16,31,0.06)}
+    .section{margin-bottom:18px}
+    .section h2{font-size:16px;margin:0 0 8px}
+    .section p{margin:6px 0;color:#111827}
+    ul{margin:8px 0 0 20px}
+    .muted{color:var(--muted);font-size:14px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    button, .btn{background:var(--accent);color:#fff;padding:10px 12px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(11,102,255,0.14)}
+    footer{margin-top:14px;text-align:center;color:var(--muted);font-size:13px}
+    .checkbox-row{display:flex;align-items:center;gap:8px}
+    @media (max-width:520px){.wrap{margin:18px;padding:16px}}
+
+    button:focus, .btn:focus{outline:3px solid rgba(11,102,255,0.14);outline-offset:2px}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true">HB</div>
+      <div>
+        <h1>HBC Projects — Privacy Policy</h1>
+        <p class="lead">This policy explains how HBC Projects handles user data with honesty and transparency. Last updated: October 17, 2025.</p>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="policy-heading">
+      <h2 id="policy-heading">Our promise to you</h2>
+      <p>We will not steal, sell, or trade your personal data. Your privacy matters to us. We collect only what is necessary to make the HBC Projects app function properly and keep it secure.</p>
+
+      <div class="section">
+        <h2>What we collect</h2>
+        <p class="muted">We collect minimal data required to improve your experience.</p>
+        <ul>
+          <li>Account info: name, email (if you create an account).</li>
+          <li>Progress data: saved projects, tasks completed, notes — stored to help you continue easily.</li>
+          <li>Device info: app version, device type, and language for compatibility and support.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>What we do NOT do</h2>
+        <ul>
+          <li>We do <strong>not</strong> sell your personal data to anyone.</li>
+          <li>We do <strong>not</strong> access your files, camera, or microphone without your explicit consent.</li>
+          <li>We do <strong>not</strong> share your data with advertisers or unauthorized parties.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>How we protect your data</h2>
+        <ul>
+          <li>Data is encrypted in transit using secure protocols.</li>
+          <li>Stored safely with modern security standards.</li>
+          <li>Access is limited to authorized personnel only for maintenance or support.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>Your choices</h2>
+        <p>You are in control of your data. You can request export, correction, or deletion at any time. Accounts can be deleted through app settings, and this will erase your personal data permanently.</p>
+      </div>
+
+      <div class="section">
+        <h2>Third-party services</h2>
+        <p>HBC Projects uses only trusted third-party tools for hosting and analytics. These services are not allowed to use your data beyond what is necessary for functionality and support.</p>
+      </div>
+
+      <div class="section">
+        <h2>Contact</h2>
+        <p>For privacy inquiries or data requests, please email us at <a href="delighttagwi@gmail.com">delighttagwi@gmail.com</a>.</p>
+      </div>
+
+      <div class="section">
+        <h2>Acknowledgement</h2>
+        <p>By using HBC Projects, you agree to this policy. We value transparency and will update this page if any major changes occur.</p>
+      </div>
+
+      <div class="controls">
+        <div class="checkbox-row">
+          <input id="consent" type="checkbox" aria-describedby="consent-desc" />
+          <label for="consent">I understand and accept this policy.</label>
+        </div>
+
+        <button id="download" class="btn">Download Policy (Text)</button>
+        <button id="print" class="btn ghost">Print</button>
+        <button id="toggleDark" class="btn ghost">Toggle Dark</button>
+      </div>
+
+      <p id="consent-desc" class="muted">Checking this box saves your acceptance locally on this device. It is not sent to our servers.</p>
+
+    </section>
+
+    <footer>
+      <small>HBC Projects © 2025 — Your data is safe with us.</small>
+    </footer>
+  </main>
+
+  <script>
+    (function(){
+      const consent = document.getElementById('consent');
+      const downloadBtn = document.getElementById('download');
+      const printBtn = document.getElementById('print');
+      const toggleDark = document.getElementById('toggleDark');
+      const KEY = 'hbc_policy_accept_v1';
+
+      try{ if(localStorage.getItem(KEY)==='true') consent.checked=true; }catch(e){}
+      consent.addEventListener('change',()=>{
+        try{ localStorage.setItem(KEY, consent.checked?'true':'false'); }catch(e){}
+      });
+
+      printBtn.addEventListener('click',()=>window.print());
+
+      let dark=false;
+      toggleDark.addEventListener('click',()=>{
+        dark=!dark;
+        if(dark){
+          document.documentElement.style.setProperty('--bg','#0b1220');
+          document.documentElement.style.setProperty('--card','#081226');
+          document.documentElement.style.setProperty('--muted','#9aa4b2');
+          document.documentElement.style.setProperty('--accent','#60a5fa');
+          document.body.style.color='#e6eef8';
+        }else{
+          document.documentElement.style.setProperty('--bg','#f7f9fb');
+          document.documentElement.style.setProperty('--card','#ffffff');
+          document.documentElement.style.setProperty('--muted','#6b7280');
+          document.documentElement.style.setProperty('--accent','#0b66ff');
+          document.body.style.color='#0f172a';
+        }
+      });
+
+      downloadBtn.addEventListener('click',()=>{
+        const title=document.title||'privacy-policy';
+        const content='Privacy Policy - HBC Projects\n\n'+Array.from(document.querySelectorAll('h2')).map(h=>h.textContent+'\n'+(h.nextElementSibling?h.nextElementSibling.innerText:'')).join('\n\n');
+        const blob=new Blob([content],{type:'text/plain;charset=utf-8'});
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');
+        a.href=url;a.download=title.replace(/\s+/g,'_')+'.txt';
+        document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+      });
+
+      console.info('HBC Projects Privacy Policy loaded successfully.');
+    })();
+  </script>
+</body>
+</html>
